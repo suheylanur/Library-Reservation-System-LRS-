@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kütüphane Masa Haritası</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-brand">Kütüphane Masa Rezervasyon Sistemi</div>
+        <div class="navbar-user">
+            <span>Merhaba, <strong>{{ student_name }}</strong></span>
+            <a href="{{ url_for('logout') }}" class="btn btn-outline">Çıkış Yap</a>
+        </div>
+    </header>
+
+    <main class="container">
+    <!-- doluluk orani ve aktif rezeryasyon-->    
+        <section class="status-row">
+            <div class="card occupancy-card">
+                <div class="occupancy-header">
+                    <h2>Anlık Kütüphane Doluluğu</h2>
+                    <span id="occupancy-text" class="occupancy-badge">%0 (0 / 24 Masa)</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="occupancy-bar" class="progress-fill" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <div id="my-reservation-card" class="card my-res-card hidden">
+                <h2>Aktif Rezervasyonum</h2>
+                <p id="my-res-details"></p>
+                <button id="cancel-btn" class="btn btn-danger">Rezervasyonu İptal Et</button>
+            </div>
+        </section>
+
+        <div id="message-box" class="alert hidden"></div>
+
+        <!-- rezervasyon paneli -->
+        <section class="main-grid">
+            <div class="card map-card">
+                <div class="map-header">
+                    <h2>Kütüphane Kat Planı</h2>
+                    <div class="legend">
+                        <span class="legend-item"><span class="dot dot-free"></span> Müsait</span>
+                        <span class="legend-item"><span class="dot dot-busy"></span> Dolu</span>
+                        <span class="legend-item"><span class="dot dot-mine"></span> Senin Masan</span>
+                    </div>
+                </div>
+
+                <div id="desk-grid" class="desk-grid"></div>
+            </div>
+
+            <aside class="card booking-card">
+                <h2>Masa Rezervasyonu</h2>
+                <div id="booking-empty" class="booking-empty">
+                    Rezervasyon yapmak için haritadan yeşil (müsait) bir masaya tıklayın.
+                </div>
+
+                <div id="booking-form" class="hidden">
+                    <p class="selected-desk-info">
+                        Seçilen Masa: <strong id="selected-desk-label"></strong>
+                    </p>
+
+                    <div class="form-group">
+                        <label>Süre Seçin:</label>
+                        <div class="duration-options">
+                            <button type="button" class="duration-btn active" data-hours="1">1 Saat</button>
+                            <button type="button" class="duration-btn" data-hours="2">2 Saat</button>
+                            <button type="button" class="duration-btn" data-hours="3">3 Saat</button>
+                            <button type="button" class="duration-btn" data-hours="4">4 Saat</button>
+                            <button type="button" class="duration-btn" data-hours="5">5 Saat</button>
+                            <button type="button" class="duration-btn" data-hours="6">6 Saat</button>
+                        </div>
+                    </div>
+
+                    <button id="confirm-btn" class="btn btn-primary btn-full">Rezervasyonu Onayla</button>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
