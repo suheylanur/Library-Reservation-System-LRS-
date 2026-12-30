@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap - Kütüphane Masa Rezervasyonu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login-page">
+    <div class="login-card">
+        <h1>Kütüphane Rezervasyon Sistemi</h1>
+        <p class="subtitle">Masa ayırtmak için öğrenci bilgilerinizle giriş yapın.</p>
+
+        {% if error %}
+            <div class="alert alert-error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+            <div class="form-group">
+                <label for="student_no">Öğrenci Numarası</label>
+                <input type="text" id="student_no" name="student_no" placeholder="Örn: 2024001" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Şifre</label>
+                <input type="password" id="password" name="password" placeholder="Şifreniz" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Giriş Yap</button>
+        </form>
+
+        <div class="demo-info">
+            <strong>Örnek Hesaplar:</strong>
+            <ul>
+                <li><code>2024001</code> / <code>1234</code> (Süheyla Nur Yıldız)</li>
+                <li><code>2024002</code> / <code>1234</code> (Ahmet Çelikbaş)</li>
+                <li><code>2024003</code> / <code>1234</code> (Berk Hüseyin Cansev)</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
